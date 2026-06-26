@@ -1,0 +1,337 @@
+.card {
+  position: relative;
+  min-width: 0;
+  padding: 0 clamp(6px, 1.5vw, 14px) clamp(6px, 1.5vw, 14px);
+  isolation: isolate;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(255, 255, 255, 0.08), transparent 28%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.035), transparent 40%);
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #8f9693;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(28px, 4.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+.summary {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.metric {
+  min-width: 142px;
+  padding: 14px 17px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent),
+    rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.metric small,
+.metric strong {
+  display: block;
+}
+
+.metric small {
+  margin-bottom: 8px;
+  color: #6f7672;
+  font-size: 7px;
+  letter-spacing: 0.16em;
+}
+
+.metric strong {
+  font-size: clamp(17px, 2.4vw, 23px);
+  font-weight: 400;
+}
+
+.chartShell {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  margin-top: clamp(28px, 5vw, 52px);
+  padding: 10px 0 0;
+  overflow: hidden;
+}
+
+.chartShell::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      rgba(12, 14, 13, 0.82) 0,
+      transparent 6%,
+      transparent 94%,
+      rgba(12, 14, 13, 0.82) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(12, 14, 13, 0.3) 0,
+      transparent 8%,
+      transparent 90%,
+      rgba(12, 14, 13, 0.72) 100%
+    );
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  display: block;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: rgba(255, 255, 255, 0.075);
+  stroke-width: 1;
+  stroke-dasharray: 4 9;
+}
+
+.verticalLine {
+  stroke: rgba(255, 255, 255, 0.035);
+  stroke-width: 1;
+}
+
+.area {
+  fill: url("#revenueAreaGradient");
+}
+
+.lineGlow {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 11;
+  filter: blur(8px);
+}
+
+.line {
+  fill: none;
+  stroke: url("#revenueLineGradient");
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.38));
+}
+
+.pointHalo {
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.13);
+  stroke-width: 1;
+}
+
+.point {
+  fill: #f4f6f5;
+  stroke: #242726;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
+  transition:
+    r 160ms ease,
+    fill 160ms ease;
+}
+
+.pointGroup:hover .point {
+  r: 8px;
+  fill: #bfffd5;
+}
+
+.bar {
+  fill: url("#revenueBarGradient");
+  opacity: 0.32;
+}
+
+.axisText {
+  fill: #626966;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.valueText {
+  fill: #aeb4b1;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.baseline {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1;
+}
+
+.scanLine {
+  position: absolute;
+  z-index: 3;
+  top: 7%;
+  bottom: 16%;
+  left: 0;
+  width: 1px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    transparent
+  );
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.5);
+  animation: scan 7s ease-in-out infinite;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+  padding-top: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #69706c;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b7ffd0;
+  box-shadow: 0 0 11px #b7ffd0;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0% {
+    left: 1%;
+    opacity: 0;
+  }
+
+  15%,
+  75% {
+    opacity: 0.5;
+  }
+
+  90%,
+  100% {
+    left: 99%;
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    display: grid;
+  }
+
+  .summary {
+    width: 100%;
+  }
+
+  .metric {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .chart {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 440px) {
+  .card {
+    padding: 0 0 6px;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .metric {
+    padding: 12px;
+  }
+
+  .chartShell {
+    margin-top: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chartShell::after {
+    position: sticky;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 0;
+    margin-top: -1px;
+    box-shadow:
+      inset 18px 0 20px -18px rgba(12, 14, 13, 0.95),
+      inset -18px 0 20px -18px rgba(12, 14, 13, 0.95);
+  }
+
+  .chartShell::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chart {
+    width: 620px;
+    max-width: none;
+    min-height: 200px;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanLine,
+  .liveDot {
+    animation: none;
+  }
+}

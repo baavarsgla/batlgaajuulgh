@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": "auth != null && auth.token.email === 'server-mungu-e7469@example.com'",
+    ".write": "auth != null && auth.token.email === 'server-mungu-e7469@example.com'",
+    "records": {
+      ".indexOn": [
+        "ownerId",
+        "sessionId",
+        "callbackToken"
+      ]
+    }
+  }
+}
